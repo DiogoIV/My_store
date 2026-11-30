@@ -12,6 +12,9 @@ router.get('/', async (req, res)=> {
         const [produtos] = await conexao.query(    
             'SELECT id, nome, descricao, imagem, preco  FROM produtos'
         )
+        
+        res.status(200).json({produtos: produtos})
+        
 
     } catch (error) {
 
