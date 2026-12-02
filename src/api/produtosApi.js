@@ -4,6 +4,11 @@ async function pegarProdutos () {
 
     const res = await fetch(`${API_URL}/produtos`)
 
-} 
+    const dados = await res.json()
+
+    return dados.produtos
+
+}
+
 
 export default pegarProdutos

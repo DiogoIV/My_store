@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 function ProductCard({ produto }) {
 
     const { adicionarProduto } = useContext(CartContext)
-
+    
     return (
         <div className="container_cards">
 
@@ -24,7 +24,7 @@ function ProductCard({ produto }) {
             </Link>
 
             <div className='acoes'>
-                <span className="price"> R$ {produto.preco.toFixed(2)}</span>
+                <span className="price"> R$ {produto.preco}</span>
                 <button className='btn_buy' onClick={() => {
                     adicionarProduto(produto)
                 }}>Comprar</button>

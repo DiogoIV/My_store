@@ -1,5 +1,4 @@
 
-/*interligando home com  backend*/
 
 
 import { useEffect, useState } from "react";
@@ -7,7 +6,7 @@ import { Link } from "react-router-dom";
 
 import './Main.css'
 
-import { IoFlowerOutline, IoIosArrowBack, IoIosArrowForward, PiCactusBold, LuFlower, PiPlant } from '../../assets/icons'
+import { IoFlowerOutline, IoIosArrowBack, IoIosArrowForward, PiCactusBold, LuFlower, PiPlant,PiGridFour } from '../../assets/icons'
 
 import { ambiente_decorado_destaque, restaurante_decorado_destaque, sala_decorado_destaque } from '../../assets/imagens/ofertas_destaques'
 
@@ -21,7 +20,7 @@ import pegarCategorias from '../../api/categoriasApi.js';
 
 
 
-function Main({ produtos, categorias }) {
+function Main({ produtos}) {
     /*destaques*/
 
 
@@ -48,6 +47,7 @@ function Main({ produtos, categorias }) {
 
     const [categoriaDados, setCategoriaDados] = useState([])
 
+    
 
     useEffect(() => {
 
@@ -75,10 +75,21 @@ function Main({ produtos, categorias }) {
 
     }, [])
 
+    const todasCategorias = [
+        {
+            id: 0,
+            nome: 'Todos'
+        },
+        ...categoriaDados,
+        
+    ]
+
+    
 
 
 
     const iconesCategorias = {
+        Todos: PiGridFour,
         Cactos: PiCactusBold,
         Flores: LuFlower,
         Suculentas: IoFlowerOutline,
@@ -86,7 +97,7 @@ function Main({ produtos, categorias }) {
     }
 
 
-    const categoriasredender = categoriaDados.map((cat) => {
+    const categoriasredender = todasCategorias.map((cat) => {
        
         const Icon = iconesCategorias[cat.nome]
        
@@ -103,6 +114,8 @@ function Main({ produtos, categorias }) {
             </div>
         )
     })
+
+
     /* cards*/
 
     const [vermais, setMais] = useState(false)
