@@ -10,7 +10,7 @@ router.get('/', async (req, res)=> {
     try {
 
         const [produtos] = await conexao.query(    
-            'SELECT id, nome, descricao, imagem, preco  FROM produtos'
+            'SELECT id, nome, descricao, imagem, preco, categoria_id  FROM produtos'
         )
         
         res.status(200).json({produtos: produtos})
