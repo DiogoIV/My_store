@@ -1,11 +1,16 @@
+
+
 import { useContext } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
 import './ProductCard.css'
 import { Link } from 'react-router-dom'
 
+
 function ProductCard({ produto }) {
 
     const { adicionarProduto } = useContext(CartContext)
+
+    console.log(produto)
     
     return (
         <div className="container_cards">

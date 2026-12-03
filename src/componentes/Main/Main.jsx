@@ -103,7 +103,7 @@ function Main({ produtos}) {
        
         return (
             <div className="card_categorie" key={cat.id}>
-                <button className={`btn_categorie ${cat.nome === categoriaSelecionada ? 'active' : ''}`} onClick={() => setCategoriaSelecionada(cat.nome)}>
+                <button className={`btn_categorie ${cat.nome === categoriaSelecionada ? 'active' : ''}`} onClick={() => setCategoriaSelecionada(cat.id)}>
                     <Icon className="icon_categorie" />
 
                     <span className="desc-categorie">
@@ -128,7 +128,7 @@ function Main({ produtos}) {
         }
     }
 
-    const produtosFiltrados = categoriaSelecionada === "Todos" ? verificar() : produtos.filter(el => el.categoria === categoriaSelecionada)
+    const produtosFiltrados = categoriaSelecionada === 0 ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
 
 
     const cards = produtosFiltrados.map((el) => {
