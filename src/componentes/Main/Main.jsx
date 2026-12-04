@@ -43,7 +43,7 @@ function Main({ produtos}) {
 
     /*categorias*/
 
-    const [categoriaSelecionada, setCategoriaSelecionada] = useState("Todos");
+    const [categoriaSelecionada, setCategoriaSelecionada] = useState(0);
 
     const [categoriaDados, setCategoriaDados] = useState([])
 
@@ -103,7 +103,9 @@ function Main({ produtos}) {
        
         return (
             <div className="card_categorie" key={cat.id}>
-                <button className={`btn_categorie ${cat.nome === categoriaSelecionada ? 'active' : ''}`} onClick={() => setCategoriaSelecionada(cat.id)}>
+
+                <button className={`btn_categorie ${cat.id === categoriaSelecionada ? 'active' : ''}`} onClick={() => setCategoriaSelecionada(cat.id)}>
+
                     <Icon className="icon_categorie" />
 
                     <span className="desc-categorie">
@@ -115,6 +117,7 @@ function Main({ produtos}) {
         )
     })
 
+  
 
     /* cards*/
 
@@ -122,13 +125,15 @@ function Main({ produtos}) {
 
     function verificar() {
         if (!vermais) {
+            
             return produtos.slice(0, 8)
         } else {
             return produtos
         }
     }
+    console.log(categoriaSelecionada)
 
-    const produtosFiltrados = categoriaSelecionada === 0 ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
+    const produtosFiltrados = categoriaSelecionada === 0  ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
 
 
     const cards = produtosFiltrados.map((el) => {
@@ -177,7 +182,7 @@ function Main({ produtos}) {
                 <div className='container-products-cards'>
                     {cards}
                 </div>
-                {categoriaSelecionada === "Todos" && (
+                {categoriaSelecionada === 0 && (
 
                     <button onClick={() => setMais(!vermais)} className='btn-exibir'>
                         {vermais ? 'Mostrar menos ▲' : "Mostrar mais ▼"}

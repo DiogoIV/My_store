@@ -10,7 +10,7 @@ function ProductCard({ produto }) {
 
     const { adicionarProduto } = useContext(CartContext)
 
-    console.log(produto)
+    
     
     return (
         <div className="container_cards">
