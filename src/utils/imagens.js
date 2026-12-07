@@ -7,3 +7,4 @@ const imagens = import.meta.glob(
 )
 
 export default imagens
+

@@ -1,4 +1,4 @@
-
+import imagens from '../../utils/imagens'
 
 import { useContext } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
@@ -8,6 +8,8 @@ import { Link } from 'react-router-dom'
 
 function ProductCard({ produto }) {
 
+    const caminho = Object.keys(imagens).find(el => el.includes(produto.imagem))
+
     const { adicionarProduto } = useContext(CartContext)
 
     
@@ -16,8 +18,10 @@ function ProductCard({ produto }) {
         <div className="container_cards">
 
             <Link to={`/produtos/${produto.id}`} className='btn-cards'>
+            
                 <div className="img_cards">
-                    <img src={produto.imagem} alt={produto.alt} />
+
+                    <img src={imagens[caminho]} alt={produto.alt} />
                 </div>
 
                 <div className='cards_desc'>
