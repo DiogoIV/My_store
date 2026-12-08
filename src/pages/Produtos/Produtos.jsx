@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 
 import './Produtos.css'
 import { useParams } from 'react-router-dom'
-import { produtos } from '../../data'
+
 
 
 
