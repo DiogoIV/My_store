@@ -9,6 +9,10 @@ async function pegarCategorias() {
     const dados = await res.json()
 
    
+    if(!res.ok) {
+        return dados.mensagem
+        
+    }
 
     return dados.categoria
 

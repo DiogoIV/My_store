@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
 
 import { Link } from 'react-router-dom'
@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import './Produtos.css'
 import { useParams } from 'react-router-dom'
 
+import { pegarDetalhesProdutos } from '../../api/produtosApi'
 
 
 
@@ -17,6 +18,42 @@ import { FaStar } from 'react-icons/fa'
 
 function Produtos() {
     const { id } = useParams()
+    const [produtos, setProdutos] = useState([])
+    const [erro, setErro] = useState()
+    const [carregando, setCarregando] = useState()
+
+
+    useEffect(() => {
+
+        async function chamarProdutosApi() {
+
+            try {
+
+                const valorProdutos = await pegarDetalhesProdutos(id)
+
+                if(valorProdutos.status) {
+
+                    setProdutos(valorProdutos.mensagem)
+
+                } else {
+                    setErro(valorProdutos.mensagem)
+                }
+
+
+
+            } catch (error) {
+
+                console.error('Erro ao buscar produtos', error)
+
+            }
+        }
+
+        chamarProdutosApi()
+
+
+
+    }, [])
+
     const { adicionarProduto } = useContext(CartContext)
 
     const produtosSelecionado = produtos.find(produto => produto.id === id)
@@ -36,7 +73,7 @@ function Produtos() {
             <Link to={`/produtos/${el.id}`} className="produto-relacionado-card" key={el.id}>
 
                 <div className="produto-relacionado-img">
-                    <img src={el.imagem} alt={el.nome} />
+                    <img src={el.imagem} alt={el.alt} />
                 </div>
 
                 <div className="produto-relacionado-info">
@@ -44,10 +81,10 @@ function Produtos() {
                     <h3>{el.nome}</h3>
 
                     <span>
-                        R$ {el.preco.toFixed(2)}
+                        R$ {el.preco}
                     </span>
 
-                    
+
                 </div>
 
             </Link>
@@ -122,7 +159,7 @@ function Produtos() {
             <section className='produtos-relacionados'>
                 <h2>Produtos relacionados</h2>
 
-                <div to=""className='container-card-relacionados'>
+                <div to="" className='container-card-relacionados'>
                     {cardProdutosRelacio}
                 </div>
 
