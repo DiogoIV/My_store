@@ -18,9 +18,9 @@ import { FaStar } from 'react-icons/fa'
 
 function Produtos() {
     const { id } = useParams()
-    const [produtos, setProdutos] = useState([])
-    const [erro, setErro] = useState()
-    const [carregando, setCarregando] = useState()
+    const [produtos, setProdutos] = useState(null)
+    const [erro, setErro] = useState(null)
+    const [carregando, setCarregando] = useState(true)
 
 
     useEffect(() => {
@@ -52,7 +52,7 @@ function Produtos() {
 
 
 
-    }, [])
+    }, [id])
 
     const { adicionarProduto } = useContext(CartContext)
 
@@ -94,6 +94,7 @@ function Produtos() {
     return (
         <main className='container-principal-produtos'>
 
+            {}
             <section className='produtos-card'>
 
                 <div className='descricao-imagem'>
