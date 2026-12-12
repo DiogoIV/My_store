@@ -25,13 +25,16 @@ function Produtos() {
 
     useEffect(() => {
 
+        setCarregando(true)
+        setErro(null)
+
         async function chamarProdutosApi() {
 
             try {
 
                 const valorProdutos = await pegarDetalhesProdutos(id)
 
-                if(valorProdutos.status) {
+                if (valorProdutos.status) {
 
                     setProdutos(valorProdutos.mensagem)
 
@@ -43,8 +46,13 @@ function Produtos() {
 
             } catch (error) {
 
+                setErro('Não foi possível conectar ao servidor. Tente novamente.')
+
                 console.error('Erro ao buscar produtos', error)
 
+            } finally {
+
+                setCarregando(false)
             }
         }
 
@@ -94,78 +102,89 @@ function Produtos() {
     return (
         <main className='container-principal-produtos'>
 
-            {}
-            <section className='produtos-card'>
+            {carregando ? (
 
-                <div className='descricao-imagem'>
-                    <img src={produtosSelecionado.imagem} alt={produtosSelecionado.alt} />
-                </div>
+                <p>Carregando Produtos</p>
 
-                <div className='card-desc'>
+            ) : erro ? (
+                <P>{erro}</P>
+            ) : (
+                <>
+                    <section className='produtos-card'>
 
-                    <div className='card-valores'>
+                        <div className='descricao-imagem'>
+                            <img src={produtosSelecionado.imagem} alt={produtosSelecionado.alt} />
+                        </div>
 
-                        <h1>{produtosSelecionado.nome}</h1>
+                        <div className='card-desc'>
 
-                        <div className='avaliacoes'>
-                            <div className='estrelas'>
-                                <FaStar />
-                                <FaStar />
-                                <FaStar />
-                                <FaStar />
-                                <FaStar />
+                            <div className='card-valores'>
+
+                                <h1>{produtosSelecionado.nome}</h1>
+
+                                <div className='avaliacoes'>
+                                    <div className='estrelas'>
+                                        <FaStar />
+                                        <FaStar />
+                                        <FaStar />
+                                        <FaStar />
+                                        <FaStar />
+                                    </div>
+
+                                    <span className='avaliacoes-quantidade'>{`${produtosSelecionado.avaliacao} (${produtosSelecionado.totalAvaliacoes} avaliações)`}</span>
+                                </div>
+
+
+                                <div className='card-valores-categoria'>
+                                    <p className='preco'> R$    {produtosSelecionado.preco.toFixed(2)}</p>
+
+                                    <p className='categoria'>Categoria: <span className='categoria-valor'>{produtosSelecionado.categoria}</span>
+                                    </p>
+
+                                    <p className='categoria'>Rega: <span className='categoria-valor'>{produtosSelecionado.regamento}</span></p>
+                                    <p className='categoria'>Altura: <span className='categoria-valor'>{produtosSelecionado.altura}</span></p>
+                                </div>
                             </div>
 
-                            <span className='avaliacoes-quantidade'>{`${produtosSelecionado.avaliacao} (${produtosSelecionado.totalAvaliacoes} avaliações)`}</span>
+
+                            <button type='button' className='btn-card-produtos' onClick={() => adicionarProduto(produtosSelecionado)}>
+
+                                Adicionar ao carrinho
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <section className='produto-descricao desc01'>
+
+                        <h2>Descrição</h2>
+                        <p>{produtosSelecionado.descricaoLonga}</p>
+
+                    </section>
+
+                    <section className='produto-descricao'>
+
+                        <h2>Cuidados</h2>
+
+                        <p>{produtosSelecionado.cuidados}</p>
+                    </section>
+
+                    <section className='produtos-relacionados'>
+                        <h2>Produtos relacionados</h2>
+
+                        <div to="" className='container-card-relacionados'>
+                            {cardProdutosRelacio}
                         </div>
 
 
-                        <div className='card-valores-categoria'>
-                            <p className='preco'> R$    {produtosSelecionado.preco.toFixed(2)}</p>
-
-                            <p className='categoria'>Categoria: <span className='categoria-valor'>{produtosSelecionado.categoria}</span>
-                            </p>
-
-                            <p className='categoria'>Rega: <span className='categoria-valor'>{produtosSelecionado.regamento}</span></p>
-                            <p className='categoria'>Altura: <span className='categoria-valor'>{produtosSelecionado.altura}</span></p>
-                        </div>
-                    </div>
+                    </section>
+                </>
+            ) }
 
 
-                    <button type='button' className='btn-card-produtos' onClick={() => adicionarProduto(produtosSelecionado)}>
-
-                        Adicionar ao carrinho
-
-                    </button>
-
-                </div>
-
-            </section>
-
-
-            <section className='produto-descricao desc01'>
-
-                <h2>Descrição</h2>
-                <p>{produtosSelecionado.descricaoLonga}</p>
-
-            </section>
-
-            <section className='produto-descricao'>
-
-                <h2>Cuidados</h2>
-
-                <p>{produtosSelecionado.cuidados}</p>
-            </section>
-
-            <section className='produtos-relacionados'>
-                <h2>Produtos relacionados</h2>
-
-                <div to="" className='container-card-relacionados'>
-                    {cardProdutosRelacio}
-                </div>
-
-
-            </section>
         </main>
     )
 }

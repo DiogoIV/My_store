@@ -4,7 +4,7 @@ import { useContext } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
 
 import './Favoritos.css'
-import { produtos } from '../../data'
+
 import { FaRegHeart } from 'react-icons/fa'
 
 

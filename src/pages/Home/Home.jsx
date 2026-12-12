@@ -1,4 +1,4 @@
-import pegarProdutos from '../../api/produtosApi'
+import {pegarProdutos} from '../../api/produtosApi'
 
 import Main from '../../componentes/Main/Main'
 import { useEffect, useState } from 'react'

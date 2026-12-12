@@ -2,6 +2,8 @@ import { useEffect, useState, useContext, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import './Header.css'
 
+import { pegarProdutos } from "../../api/produtosApi";
+
 import { CartContext } from "../../Context/CartContext/CartContext";
 import { AuthContext } from "../../Context/authContext/AuthContext";
 
@@ -15,7 +17,7 @@ import {
     IoIosArrowDown
 } from '../../assets/icons'
 
-import { produtos } from "../../data";
+
 
 function Header({ modo, className }) {
 
@@ -24,6 +26,19 @@ function Header({ modo, className }) {
     const token = localStorage.getItem('token')
 
     /*pesquisa*/
+
+    useEffect(()=> {
+
+        async function chamarProdutos() {
+
+            const valorProdutos = pegarProdutos()
+            /*complete o resto */
+
+        }
+
+        chamarProdutos()
+
+    },[])
 
     const [pesquisa, setpesquisa] = useState("")
     const [exibir, setExibir] = useState(false)

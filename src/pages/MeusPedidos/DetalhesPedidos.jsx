@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
 
 import { useParams } from 'react-router-dom'
-import { produtos } from '../../data'
+
 
 
 function DetalhesPedidos() {
