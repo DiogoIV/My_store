@@ -131,7 +131,7 @@ function Main({ produtos}) {
             return produtos
         }
     }
-    console.log(categoriaSelecionada)
+    
 
     const produtosFiltrados = categoriaSelecionada === 0  ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
 

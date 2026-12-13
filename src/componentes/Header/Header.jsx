@@ -31,8 +31,10 @@ function Header({ modo, className }) {
 
         async function chamarProdutos() {
 
-            const valorProdutos = pegarProdutos()
-            /*complete o resto */
+            const valorProdutos = await pegarProdutos()
+
+            
+            
 
         }
 

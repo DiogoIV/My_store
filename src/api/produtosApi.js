@@ -7,10 +7,20 @@ async function pegarProdutos() {
     const dados = await res.json()
 
     if (!res.ok) {
-        return dados.mensagem
+
+        return {
+
+            status: false,
+            mensagem: dados.mensagem
+            
+        }
+
     }
 
-    return dados.produtos
+    return {
+        status: true,
+        mensagem: dados.produtos
+    }
 
 }
 
