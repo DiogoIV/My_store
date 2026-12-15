@@ -27,20 +27,9 @@ function Header({ modo, className }) {
 
     /*pesquisa*/
 
-    useEffect(()=> {
+    
 
-        async function chamarProdutos() {
-
-            const valorProdutos = await pegarProdutos()
-
-            
-            
-
-        }
-
-        chamarProdutos()
-
-    },[])
+        
 
     const [pesquisa, setpesquisa] = useState("")
     const [exibir, setExibir] = useState(false)
@@ -205,7 +194,7 @@ function Header({ modo, className }) {
                                         </button>
 
                                     </ul>
-                                
+
 
                                 )}
 

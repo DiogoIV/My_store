@@ -1,9 +1,10 @@
 import { createContext } from "react";
 import { pegarProdutos } from '../../api/produtosApi'
+import { useState, useEffect } from "react";
 
 export const ProdutosContext = createContext()
 
-export function ProdutosProvider({ Children }) {
+export function ProdutosProvider({ children }) {
 
     const [produtos, setProdutos] = useState(null)
     const [erro, setErro] = useState(null)
@@ -13,20 +14,26 @@ export function ProdutosProvider({ Children }) {
 
     useEffect(() => {
 
+        setCarregando(true)
+
+        setErro(null)
 
         async function chamarApi() {
 
             try {
 
                 const valorProdutos = await pegarProdutos()
-                setProdutos(produtos)
+
+                
 
                 if (valorProdutos.status) {
 
                     setProdutos(valorProdutos.mensagem)
 
                 } else {
+
                     setErro(valorProdutos.mensagem)
+
                 }
 
             } catch (error) {
@@ -35,6 +42,10 @@ export function ProdutosProvider({ Children }) {
 
                 console.error('Erro ao chamar Api Produtos', error)
                 
+            } finally {
+
+                setCarregando(false)
+
             }
 
         }
@@ -43,5 +54,24 @@ export function ProdutosProvider({ Children }) {
 
     }, [])
 
+
+    return (
+        <ProdutosContext.Provider value={
+
+            {
+                produtos,
+                erro,
+                carregando
+
+            }
+        }>
+        
+            {children}
+        </ProdutosContext.Provider>
+
+        
+    )
+
+    
 
 }

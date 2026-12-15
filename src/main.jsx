@@ -5,6 +5,7 @@ import { AuthProvider } from './Context/authContext/AuthContext.jsx';
 import { CartProvider } from "./Context/CartContext/CartContext";
 import './styles/global.css'
 import { PedidoProvider } from './Context/pedidoContext/PedidoContext.jsx';
+import { ProdutosProvider } from './Context/produtosContext/ProdutosContext.jsx';
 
 
 import App from './App.jsx'
@@ -49,7 +50,7 @@ const router = createBrowserRouter([
 
       {
         path: "minha-conta",
-        element: <MinhaConta/>
+        element: <MinhaConta />
       },
 
       {
@@ -65,8 +66,8 @@ const router = createBrowserRouter([
       {
         path: "minha-conta/dados-pessoais",
         element: <DadosPessoais />
-      },  
-      
+      },
+
       {
         path: "minha-conta/fale-conosco",
         element: <Contato />
@@ -80,8 +81,8 @@ const router = createBrowserRouter([
       {
         path: "favoritos",
         element: <Favoritos />
-      },     
-      
+      },
+
       {
         path: "produtos/:id",
         element: <Produtos />
@@ -152,12 +153,13 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <CartProvider>
-        <PedidoProvider>
-          <RouterProvider router={router} />
-        </PedidoProvider>
-      </CartProvider>
+      <ProdutosProvider>
+        <CartProvider>
+          <PedidoProvider>
+            <RouterProvider router={router} />
+          </PedidoProvider>
+        </CartProvider>
+      </ProdutosProvider>
     </AuthProvider>
-
   </StrictMode>
 )
