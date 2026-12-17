@@ -1,7 +1,7 @@
 
 
 import Main from '../../componentes/Main/Main'
-import { useEffect, useState } from 'react'
+
 
 
 function Home() {

@@ -6,6 +6,9 @@ async function pegarProdutos() {
 
     const dados = await res.json()
 
+
+    
+
     if (!res.ok) {
 
         return {

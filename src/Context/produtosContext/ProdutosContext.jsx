@@ -6,7 +6,7 @@ export const ProdutosContext = createContext()
 
 export function ProdutosProvider({ children }) {
 
-    const [produtos, setProdutos] = useState(null)
+    const [produtos, setProdutos] = useState([])
     const [erro, setErro] = useState(null)
     const [carregando, setCarregando] = useState(true)
 
@@ -54,6 +54,8 @@ export function ProdutosProvider({ children }) {
 
     }, [])
 
+    
+
 
     return (
         <ProdutosContext.Provider value={
@@ -67,6 +69,8 @@ export function ProdutosProvider({ children }) {
         }>
         
             {children}
+
+
         </ProdutosContext.Provider>
 
         

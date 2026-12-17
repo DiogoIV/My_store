@@ -18,7 +18,7 @@ import { FaStar } from 'react-icons/fa'
 
 function Produtos() {
     const { id } = useParams()
-    const [produtos, setProdutos] = useState(null)
+    const [produtos, setProdutos] = useState([])
     const [erro, setErro] = useState(null)
     const [carregando, setCarregando] = useState(true)
 
@@ -107,7 +107,7 @@ function Produtos() {
                 <p>Carregando Produtos</p>
 
             ) : erro ? (
-                <P>{erro}</P>
+                <p>{erro}</p>
             ) : (
                 <>
                     <section className='produtos-card'>

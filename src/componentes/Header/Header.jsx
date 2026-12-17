@@ -2,8 +2,8 @@ import { useEffect, useState, useContext, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import './Header.css'
 
-import { pegarProdutos } from "../../api/produtosApi";
 
+import { ProdutosContext } from "../../Context/produtosContext/ProdutosContext";
 import { CartContext } from "../../Context/CartContext/CartContext";
 import { AuthContext } from "../../Context/authContext/AuthContext";
 
@@ -22,26 +22,24 @@ import {
 function Header({ modo, className }) {
 
     const { contadorCart } = useContext(CartContext)
+    const { produtos, carregando, erro } = useContext(ProdutosContext)
 
-    const token = localStorage.getItem('token')
 
     /*pesquisa*/
-
     
 
-        
 
     const [pesquisa, setpesquisa] = useState("")
     const [exibir, setExibir] = useState(false)
+
     const produtoSelecionado = produtos.filter((prod) => {
         return pesquisa.trim().length > 0 && prod.nome.toLowerCase().includes(pesquisa.trim().toLowerCase())
     })
-    const maisVendidos = produtos.slice(0, 5)
 
 
 
     const produtoExibir = produtoSelecionado.map(el => {
-        console.log(el.id)
+
 
         return (
 
@@ -125,15 +123,24 @@ function Header({ modo, className }) {
 
 
                             {mostraDropdown && (<div className="container_pesquisa">
-                                {produtoSelecionado.length > 0 ? (
-                                    <ul className="resultado_pesquisa">
-                                        {produtoExibir}
-                                    </ul>
+
+                                {carregando ? (
+                                    <p>Carregando produtos</p>
+                                ) : erro ? (
+                                    <p>{erro}</p> 
                                 ) : (
-                                    <p className="resultado_notfound">Nenhum Produto encontrado</p>
+                                    produtoSelecionado.length > 0 ? (
+                                        <ul className="resultado_pesquisa">
+                                            {produtoExibir}
+                                        </ul>
+                                    ) : (
+                                        <p className="resultado_notfound">Nenhum Produto encontrado</p>
+                                    )
                                 )}
-                            </div>)
-                            }
+                            </div>
+                            )}
+
+
 
 
                         </form>
@@ -145,6 +152,9 @@ function Header({ modo, className }) {
                     </div>
 
                     {/*Navegação*/}
+
+
+
 
                     <nav className={isAuthenticated ? "user user-token" : "user"}>
 
