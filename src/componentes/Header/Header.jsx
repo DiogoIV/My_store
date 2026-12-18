@@ -53,7 +53,7 @@ function Header({ modo, className }) {
                 <div className="container_desc-pesquisa">
                     <h3>{el.nome}</h3>
                     <p>{el.descricao}</p>
-                    <span className="precos_pesquisa">R$ {el.preco.toFixed(2)}</span>
+                    <span className="precos_pesquisa">R$ {el.preco}</span>
                 </div>
 
             </Link>
