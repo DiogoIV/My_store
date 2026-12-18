@@ -10,11 +10,17 @@ async function pegarCategorias() {
 
    
     if(!res.ok) {
-        return dados.mensagem
+        return {
+            status: false,
+            mensagem: dados.mensagem
+        }
         
     }
 
-    return dados.categoria
+    return {
+        status: true,
+        mensagem: dados.categoria
+    }
 
 
 

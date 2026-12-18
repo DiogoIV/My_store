@@ -30,10 +30,10 @@ export function ProdutosProvider({ children }) {
 
                     setProdutos(valorProdutos.mensagem)
 
-                } else {
+                } 
 
+                if (!valorProdutos.status) {
                     setErro(valorProdutos.mensagem)
-
                 }
 
             } catch (error) {

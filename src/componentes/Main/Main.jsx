@@ -1,13 +1,10 @@
-
-
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 
 
 import './Main.css'
 
-import { IoFlowerOutline, IoIosArrowBack, IoIosArrowForward, PiCactusBold, LuFlower, PiPlant,PiGridFour } from '../../assets/icons'
+import { IoFlowerOutline, IoIosArrowBack, IoIosArrowForward, PiCactusBold, LuFlower, PiPlant, PiGridFour } from '../../assets/icons'
 
 import { ambiente_decorado_destaque, restaurante_decorado_destaque, sala_decorado_destaque } from '../../assets/imagens/ofertas_destaques'
 
@@ -17,11 +14,13 @@ import ProductCard from "../ProductCard/ProductCard";
 
 import pegarCategorias from '../../api/categoriasApi.js';
 
+import { ProdutosContext } from "../../Context/produtosContext/ProdutosContext.jsx";
 
 
 
+function Main() {
 
-function Main({ produtos}) {
+
     /*destaques*/
 
 
@@ -48,23 +47,46 @@ function Main({ produtos}) {
 
     const [categoriaDados, setCategoriaDados] = useState([])
 
-    
+    const [carregandoCategoria, setCarregandoCategoria] = useState(true)
+
+    const [erroCategoria, setErroCategoria] = useState(null)
+
+
 
     useEffect(() => {
 
+        setErroCategoria(null)
 
+        setCarregandoCategoria(true)
 
         const chamarApi = async () => {
 
             try {
 
-                setCategoriaDados(await pegarCategorias())
+                const categorias = await pegarCategorias()
+
+                if (categorias.status === true) {
+
+                    setCategoriaDados(categorias.mensagem)
+
+                } else {
+
+                    setErroCategoria(categorias.mensagem)
+
+                }
 
             } catch (error) {
 
-                console.error(`Chamada ínvalida ${error}`)
-                return
-                
+                setErroCategoria('Não foi possível se conectar ao servidor!')
+
+                console.error(`Erro ao chamar a api Categorias ${error}`)
+
+
+
+            } finally {
+
+                setCarregandoCategoria(false)
+
             }
 
         }
@@ -82,10 +104,10 @@ function Main({ produtos}) {
             nome: 'Todos'
         },
         ...categoriaDados,
-        
+
     ]
 
-    
+
 
 
 
@@ -99,9 +121,9 @@ function Main({ produtos}) {
 
 
     const categoriasredender = todasCategorias.map((cat) => {
-       
+
         const Icon = iconesCategorias[cat.nome]
-       
+
         return (
             <div className="card_categorie" key={cat.id}>
 
@@ -118,23 +140,25 @@ function Main({ produtos}) {
         )
     })
 
-  
+
 
     /* cards*/
+
+    const { produtos, erro, carregando } = useContext(ProdutosContext)
 
     const [vermais, setMais] = useState(false)
 
     function verificar() {
         if (!vermais) {
-            
+
             return produtos.slice(0, 8)
         } else {
             return produtos
         }
     }
-    
 
-    const produtosFiltrados = categoriaSelecionada === 0  ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
+
+    const produtosFiltrados = categoriaSelecionada === 0 ? verificar() : produtos.filter(el => el.categoria_id === categoriaSelecionada)
 
 
     const cards = produtosFiltrados.map((el) => {
@@ -147,6 +171,7 @@ function Main({ produtos}) {
     return (
 
         <main className="container-main">
+
             <section className="container-carousel" >
 
                 <div className="container_img_destaque" key={destaquesatual.id}>
@@ -175,22 +200,36 @@ function Main({ produtos}) {
             </section>
 
             <section className="container_categorie">
-                {categoriasredender}
+
+                {carregandoCategoria ? <p>Carregando as categorais...</p> : erroCategoria ? <p>{erroCategoria}</p> : carregandoCategoria.length === 0 ?  <p>Categorias Indisponiveis</p>: categoriasredender}
+
+
             </section>
 
             <section className="container_products">
 
-                <div className='container-products-cards'>
-                    {cards}
-                </div>
-                {categoriaSelecionada === 0 && (
+                {carregando === true ? <p>Carregando os produtos...</p> : erro ? <p>{erro}</p> : produtos.length === 0 ? <p>Produtos Indisponiveis</p>: (
 
-                    <button onClick={() => setMais(!vermais)} className='btn-exibir'>
-                        {vermais ? 'Mostrar menos ▲' : "Mostrar mais ▼"}
-                    </button>
-                )
+                    <>
 
-                }
+                        <div className='container-products-cards'>
+
+                            {cards}
+
+                        </div>
+
+                        {categoriaSelecionada === 0 && (
+
+                            <button onClick={() => setMais(!vermais)} className='btn-exibir'>
+                                {vermais ? 'Mostrar menos ▲' : "Mostrar mais ▼"}
+                            </button>
+                        )
+
+                        }
+                    </>
+                )}
+
+
             </section>
 
             <section className="container_destaques">
