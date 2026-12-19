@@ -7,6 +7,9 @@ import { ProdutosContext } from "../../Context/produtosContext/ProdutosContext";
 import { CartContext } from "../../Context/CartContext/CartContext";
 import { AuthContext } from "../../Context/authContext/AuthContext";
 
+
+import imagens  from "../../utils/imagens";
+
 import {
     FaRegUser,
     FaCartArrowDown,
@@ -32,15 +35,19 @@ function Header({ modo, className }) {
     const [pesquisa, setpesquisa] = useState("")
     const [exibir, setExibir] = useState(false)
 
+    
+
     const produtoSelecionado = produtos.filter((prod) => {
         return pesquisa.trim().length > 0 && prod.nome.toLowerCase().includes(pesquisa.trim().toLowerCase())
     })
 
-
+    
 
     const produtoExibir = produtoSelecionado.map(el => {
 
+        const ImagemProduto = Object.keys(imagens).find(item => item.includes(el.imagem))
 
+       
         return (
 
             <Link to={`/produtos/${el.id}`}
@@ -48,7 +55,7 @@ function Header({ modo, className }) {
                 key={el.id}
             >
                 <div className="container_img-pesquisa">
-                    <img src={el.imagem} alt={el.alt} />
+                    <img src={imagens[ImagemProduto]} alt={el.alt} />
                 </div>
                 <div className="container_desc-pesquisa">
                     <h3>{el.nome}</h3>
