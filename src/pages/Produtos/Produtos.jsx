@@ -62,6 +62,8 @@ function Produtos() {
 
     }, [id])
 
+    
+
     const { adicionarProduto } = useContext(CartContext)
 
     const produtosSelecionado = produtos.find(produto => produto.id === id)
