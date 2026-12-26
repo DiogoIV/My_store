@@ -11,7 +11,12 @@ import produtosRouter from './routes/produtos.js'
 const app = express()
 
 app.use(express.json())
-app.use(cors())
+app.use(cors({
+    origin: [
+        'https://my-store-five-plum.vercel.app',
+        'http://localhost:5173'
+    ]
+}))
 
 app.use('/auth', authRouter)
 app.use('/categorias', categoriasRouter)
