@@ -16,6 +16,8 @@ import pegarCategorias from '../../api/categoriasApi.js';
 
 import { ProdutosContext } from "../../Context/produtosContext/ProdutosContext.jsx";
 
+import { CategoriaContext } from "../../Context/categoriaContext/CategoriaContext.jsx";
+
 
 
 function Main() {
@@ -45,65 +47,15 @@ function Main() {
 
     const [categoriaSelecionada, setCategoriaSelecionada] = useState(0);
 
-    const [categoriaDados, setCategoriaDados] = useState([])
 
-    const [carregandoCategoria, setCarregandoCategoria] = useState(true)
-
-    const [erroCategoria, setErroCategoria] = useState(null)
-
-
-
-    useEffect(() => {
-
-        setErroCategoria(null)
-
-        setCarregandoCategoria(true)
-
-        const chamarApi = async () => {
-
-            try {
-
-                const categorias = await pegarCategorias()
-
-                if (categorias.status === true) {
-
-                    setCategoriaDados(categorias.mensagem)
-
-                } else {
-
-                    setErroCategoria(categorias.mensagem)
-
-                }
-
-            } catch (error) {
-
-                setErroCategoria('Não foi possível se conectar ao servidor!')
-
-                console.error(`Erro ao chamar a api Categorias ${error}`)
-
-
-
-            } finally {
-
-                setCarregandoCategoria(false)
-
-            }
-
-        }
-
-        chamarApi()
-
-
-
-
-    }, [])
-
+    const {categoria, carregandoCategoria, erroCategoria} = useContext(CategoriaContext)
+    
     const todasCategorias = [
         {
             id: 0,
             nome: 'Todos'
         },
-        ...categoriaDados,
+        ...categoria,
 
     ]
 

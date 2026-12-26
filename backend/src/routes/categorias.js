@@ -24,7 +24,7 @@ router.get('/', async (req, res) => {
       console.log('Erro ao estabelecer conexão com Banco de Dados', error)
 
       res.status(500).json({
-         mensagem: 'Erro interno ao buscar produto.'
+         mensagem: 'Erro interno ao buscar as categorias.'
       })
    }
 

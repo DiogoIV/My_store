@@ -1,12 +1,14 @@
 import { useContext, useEffect, useState } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
 
+
 import { Link } from 'react-router-dom'
 
 import './Produtos.css'
 import { useParams } from 'react-router-dom'
 
 import { pegarDetalhesProdutos } from '../../api/produtosApi'
+import { ProdutosContext } from '../../Context/produtosContext/ProdutosContext'
 
 
 
@@ -17,10 +19,16 @@ import { FaStar } from 'react-icons/fa'
 
 
 function Produtos() {
+
+
     const { id } = useParams()
-    const [produtos, setProdutos] = useState([])
+    const [dadosProdutos, setProdutos] = useState([])
+
     const [erro, setErro] = useState(null)
     const [carregando, setCarregando] = useState(true)
+
+    const { produtos } = useContext(ProdutosContext)
+
 
 
     useEffect(() => {
@@ -33,6 +41,8 @@ function Produtos() {
             try {
 
                 const valorProdutos = await pegarDetalhesProdutos(id)
+
+
 
                 if (valorProdutos.status) {
 
@@ -62,20 +72,33 @@ function Produtos() {
 
     }, [id])
 
-    
+
 
     const { adicionarProduto } = useContext(CartContext)
 
-    const produtosSelecionado = produtos.find(produto => produto.id === id)
+
+    const produtosSelecionado = dadosProdutos.find(produto => produto.id === Number(id))
+
+
+
+
 
     function produtosRelacionados() {
-        const produtosRelacio = produtos.filter(item =>
-            produtosSelecionado.categoria === item.categoria && produtosSelecionado.id !== item.id
-        )
-        return produtosRelacio
+
+        if (produtosSelecionado) {
+            
+            const produtosRelacio = produtos.filter(item =>
+                produtosSelecionado.categoria_id === item.categoria_id && produtosSelecionado.id !== item.id
+            )
+            return produtosRelacio
+        }
+
+        return []
     }
 
     const produtosRelacio = produtosRelacionados()
+
+
 
     const cardProdutosRelacio = produtosRelacio.map((el) => {
 
@@ -138,7 +161,7 @@ function Produtos() {
 
 
                                 <div className='card-valores-categoria'>
-                                    <p className='preco'> R$    {produtosSelecionado.preco.toFixed(2)}</p>
+                                    <p className='preco'> R$    {produtosSelecionado.preco}</p>
 
                                     <p className='categoria'>Categoria: <span className='categoria-valor'>{produtosSelecionado.categoria}</span>
                                     </p>
@@ -184,7 +207,7 @@ function Produtos() {
 
                     </section>
                 </>
-            ) }
+            )}
 
 
         </main>

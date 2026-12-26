@@ -6,6 +6,7 @@ import { CartProvider } from "./Context/CartContext/CartContext";
 import './styles/global.css'
 import { PedidoProvider } from './Context/pedidoContext/PedidoContext.jsx';
 import { ProdutosProvider } from './Context/produtosContext/ProdutosContext.jsx';
+import { CategoriaProvider } from './Context/categoriaContext/CategoriaContext.jsx';
 
 
 import App from './App.jsx'
@@ -153,13 +154,15 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <ProdutosProvider>
-        <CartProvider>
-          <PedidoProvider>
-            <RouterProvider router={router} />
-          </PedidoProvider>
-        </CartProvider>
-      </ProdutosProvider>
+      <CategoriaProvider>
+        <ProdutosProvider>
+          <CartProvider>
+            <PedidoProvider>
+              <RouterProvider router={router} />
+            </PedidoProvider>
+          </CartProvider>
+        </ProdutosProvider>
+      </CategoriaProvider>
     </AuthProvider>
   </StrictMode>
 )

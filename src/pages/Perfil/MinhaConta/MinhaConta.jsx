@@ -14,11 +14,11 @@ function MinhaConta() {
 
             <section className="sessao-introducao">
 
-                <h2>Bem-vindo, <span>Diogo Rodrigues da silva</span></h2>
+                <h2>Bem-vindo, <span>Dingo pereira</span></h2>
 
                 <div className="introducao-email">
                     <MdEmail className="introducao-icon-email"/>
-                    <span>dingorodrigues100@gmail.com</span>
+                    <span>dingopereira100@gmail.com</span>
                 </div>
                 
                 <Link to="dados-pessoais" className="introducao-btn-pessoais">Editar dados</Link>
