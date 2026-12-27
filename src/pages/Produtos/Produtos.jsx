@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react'
 import { CartContext } from '../../Context/CartContext/CartContext'
-
+import imagens from '../../utils/imagens'
 
 import { Link } from 'react-router-dom'
 
@@ -80,13 +80,10 @@ function Produtos() {
     const produtosSelecionado = dadosProdutos.find(produto => produto.id === Number(id))
 
 
-
-
-
     function produtosRelacionados() {
 
         if (produtosSelecionado) {
-            
+
             const produtosRelacio = produtos.filter(item =>
                 produtosSelecionado.categoria_id === item.categoria_id && produtosSelecionado.id !== item.id
             )
@@ -98,15 +95,37 @@ function Produtos() {
 
     const produtosRelacio = produtosRelacionados()
 
+    
+
+    const produtosRelacioImagem = produtosRelacio.map(ele =>
+
+        Object.keys(imagens).find(el => el.includes(ele.imagem))
+
+    )
+
+    
+
+    let caminhoImagemPrincipal = ''
+
+    if (produtosSelecionado) {
+        caminhoImagemPrincipal = Object.keys(imagens).find(el => el.includes(produtosSelecionado.imagem))
+
+    }
 
 
-    const cardProdutosRelacio = produtosRelacio.map((el) => {
+
+   
+    
+
+    const cardProdutosRelacio = produtosRelacio.map((el, index) => {
+
+        
 
         return (
             <Link to={`/produtos/${el.id}`} className="produto-relacionado-card" key={el.id}>
 
                 <div className="produto-relacionado-img">
-                    <img src={el.imagem} alt={el.alt} />
+                    <img src={imagens[produtosRelacioImagem[index]]} alt={el.alt} />
                 </div>
 
                 <div className="produto-relacionado-info">
@@ -124,6 +143,8 @@ function Produtos() {
         )
     })
 
+    
+
     return (
         <main className='container-principal-produtos'>
 
@@ -133,12 +154,12 @@ function Produtos() {
 
             ) : erro ? (
                 <p>{erro}</p>
-            ) : (
+            ) : !produtosSelecionado ? <p>carregando Produtos</p>: (
                 <>
                     <section className='produtos-card'>
 
                         <div className='descricao-imagem'>
-                            <img src={produtosSelecionado.imagem} alt={produtosSelecionado.alt} />
+                            <img src={imagens[caminhoImagemPrincipal]} alt={produtosSelecionado.alt} />
                         </div>
 
                         <div className='card-desc'>

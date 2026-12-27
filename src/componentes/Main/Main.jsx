@@ -12,7 +12,7 @@ import { destaques } from "../../data/destaques/destaque";
 
 import ProductCard from "../ProductCard/ProductCard";
 
-import pegarCategorias from '../../api/categoriasApi.js';
+
 
 import { ProdutosContext } from "../../Context/produtosContext/ProdutosContext.jsx";
 
