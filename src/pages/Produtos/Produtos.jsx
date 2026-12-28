@@ -9,6 +9,7 @@ import { useParams } from 'react-router-dom'
 
 import { pegarDetalhesProdutos } from '../../api/produtosApi'
 import { ProdutosContext } from '../../Context/produtosContext/ProdutosContext'
+import { CategoriaContext } from '../../Context/categoriaContext/CategoriaContext'
 
 
 
@@ -114,7 +115,7 @@ function Produtos() {
 
 
 
-   
+  
     
 
     const cardProdutosRelacio = produtosRelacio.map((el, index) => {
@@ -143,7 +144,21 @@ function Produtos() {
         )
     })
 
-    
+
+   /*Categoria*/
+   
+   const {categoria} = useContext(CategoriaContext)
+
+   function buscarCategoria () {
+        const nomeCategoria = categoria.find(el => el.id === produtosSelecionado.categoria_id)
+
+        
+        
+        return nomeCategoria.nome
+        
+   }
+
+    console.log(produtos)
 
     return (
         <main className='container-principal-produtos'>
@@ -177,17 +192,18 @@ function Produtos() {
                                         <FaStar />
                                     </div>
 
-                                    <span className='avaliacoes-quantidade'>{`${produtosSelecionado.avaliacao} (${produtosSelecionado.totalAvaliacoes} avaliações)`}</span>
+                                    <span className='avaliacoes-quantidade'>{`${produtosSelecionado.avaliacao} (${produtosSelecionado.total_avaliacoes} avaliações)`}</span>
                                 </div>
 
 
                                 <div className='card-valores-categoria'>
                                     <p className='preco'> R$    {produtosSelecionado.preco}</p>
 
-                                    <p className='categoria'>Categoria: <span className='categoria-valor'>{produtosSelecionado.categoria}</span>
+                                    <p className='categoria'>Categoria: <span className='categoria-valor'>{buscarCategoria()}</span>
                                     </p>
 
                                     <p className='categoria'>Rega: <span className='categoria-valor'>{produtosSelecionado.regamento}</span></p>
+                                    
                                     <p className='categoria'>Altura: <span className='categoria-valor'>{produtosSelecionado.altura}</span></p>
                                 </div>
                             </div>
@@ -207,7 +223,7 @@ function Produtos() {
                     <section className='produto-descricao desc01'>
 
                         <h2>Descrição</h2>
-                        <p>{produtosSelecionado.descricaoLonga}</p>
+                        <p>{produtosSelecionado.descricao_longa}</p>
 
                     </section>
 

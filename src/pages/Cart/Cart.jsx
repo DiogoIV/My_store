@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { FaPlus, FaMinus, FaRegTrashCan } from '../../assets/icons'
 
+import imagens from "../../utils/imagens";
 import { IoCartOutline } from "react-icons/io5";
 import './Cart.css'
 import { CartContext } from "../../Context/CartContext/CartContext";
@@ -13,15 +14,20 @@ import { CartContext } from "../../Context/CartContext/CartContext";
 
 function Cart() {
     const { cart, aumentarQuantidade, diminuirQuantidade, removerProduto, resultadoResumo } = useContext(CartContext)
-    console.log(resultadoResumo)
     
+  
 
     const produto = cart.map(el => {
+
+        
+        
+        const caminho = Object.keys(imagens).find(ele => ele.includes(el.imagem))
+        
         return (
             <div className="intens-carrinho" key={el.id}>
 
                 <div className="img-item">
-                    <img src={el.imagem} alt="" />
+                    <img src={imagens[caminho]} alt={el.alt} />
                 </div>
 
                 <div className="desc-item">
@@ -35,7 +41,7 @@ function Cart() {
 
                     </div>
 
-                    <span>R$ {el.preco.toFixed(2)}</span>
+                    <span>R$ {el.preco}</span>
                     <p className="container-frete">Frete: R$  <span className="valor-frete"> {resultadoResumo.frete.toFixed(2)}
                     </span>
                     </p>
