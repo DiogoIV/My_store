@@ -125,7 +125,7 @@ function Main() {
 
             <section className="container-carousel" >
 
-                <div className="container_img_destaque" key={destaquesatual.id}>
+                <div className="container_img_destaque" >
                     <img src={destaquesatual.img} alt={destaques.alt} className="img_carousel" />
 
                 </div>

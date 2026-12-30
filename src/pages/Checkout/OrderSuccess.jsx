@@ -4,10 +4,12 @@ import './OrderSucess.css'
 import { useContext } from 'react';
 import { CartContext } from '../../Context/CartContext/CartContext';
 
-import { FiPackage, FiTruck, FiCalendar, FiCreditCard, FiMapPin, FaCheck, GiCottonFlower } from "../../assets/icons";
+import imagens from '../../utils/imagens' 
+
+import { FiPackage, FiTruck, FiCalendar, FiCreditCard, FiMapPin, FaCheck } from "../../assets/icons";
 
 function OrderSucess() {
-    const { resultadoResumo, quantidadeCart, cart, setCart } = useContext(CartContext)
+    const { resultadoResumo,  cart, setCart } = useContext(CartContext)
 
     const valorescart = cart.map(item => {
         return (

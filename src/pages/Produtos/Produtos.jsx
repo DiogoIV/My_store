@@ -158,7 +158,7 @@ function Produtos() {
         
    }
 
-    console.log(produtos)
+   
 
     return (
         <main className='container-principal-produtos'>
