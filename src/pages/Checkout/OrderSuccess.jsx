@@ -9,14 +9,20 @@ import imagens from '../../utils/imagens'
 import { FiPackage, FiTruck, FiCalendar, FiCreditCard, FiMapPin, FaCheck } from "../../assets/icons";
 
 function OrderSucess() {
+
     const { resultadoResumo,  cart, setCart } = useContext(CartContext)
 
+    
+
     const valorescart = cart.map(item => {
+
+        const caminho = window.Object.keys(imagens).filter(el => el.includes(item.imagem))
+
         return (
             <div className='cart-resumo-order'>
 
                 <div>
-                    <img src={item.imagem} alt={item.alt} className='img-order' />
+                    <img src={imagens[caminho]} alt={item.alt} className='img-order' />
                 </div>
 
 
