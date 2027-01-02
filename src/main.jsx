@@ -10,6 +10,7 @@ import { CategoriaProvider } from './Context/categoriaContext/CategoriaContext.j
 
 
 import App from './App.jsx'
+import Rotaprotegida from './componentes/Rotaprotegida/Rotaprotegida.jsx';
 import Cart from './pages/Cart/Cart.jsx'
 import Favoritos from './pages/Favoritos/Favoritos.jsx'
 import Produtos from './pages/Produtos/Produtos.jsx';
@@ -48,31 +49,37 @@ const router = createBrowserRouter([
         index: true,
         element: <Home />
       },
-
       {
-        path: "minha-conta",
-        element: <MinhaConta />
+        element: <Rotaprotegida />,
+        children: [
+          {
+            path: "minha-conta",
+            element: <MinhaConta />
+          },
+
+          {
+            path: "minha-conta/meus-pedidos",
+            element: <MeusPedidos />
+          },
+
+          {
+            path: "minha-conta/enderecos",
+            element: <Enderecos />
+          },
+
+          {
+            path: "minha-conta/dados-pessoais",
+            element: <DadosPessoais />
+          },
+
+          {
+            path: "minha-conta/fale-conosco",
+            element: <Contato />
+          },
+        ]
       },
 
-      {
-        path: "minha-conta/meus-pedidos",
-        element: <MeusPedidos />
-      },
 
-      {
-        path: "minha-conta/enderecos",
-        element: <Enderecos />
-      },
-
-      {
-        path: "minha-conta/dados-pessoais",
-        element: <DadosPessoais />
-      },
-
-      {
-        path: "minha-conta/fale-conosco",
-        element: <Contato />
-      },
 
       {
         path: "carrinho",
